@@ -1,0 +1,121 @@
+@charset "UTF-8";
+
+body{
+    background-color: #f5f7fa; 
+    color: #333333;
+    font-family: sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+/*中央に揃える(スマホ用)*/
+.app-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+h1 {
+    text-align: center;
+}
+
+/*ID入力*/
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+/*患者ID・評価者ID*/
+input[type="text"]{
+    height: 40px;
+    width: 200px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 0 12px;
+    box-sizing: border-box;
+}
+
+/*説明文*/
+.evaluation-card ul {
+    padding-left: 20px;
+    font-size: 14px;
+    line-height: 1.8;
+}
+.vas-question {
+    font-weight: bold;
+    line-height: 1.6;
+}
+
+/* 評価部分 */
+.evaluation-card{
+    background-color: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) ;
+    padding: 30px;
+}
+
+/* VASスライダー */
+.vas-slider{
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 8px;
+    background: #cbd5e1;
+    outline: none;
+}
+
+.vas-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.vas-descriptions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+#msg {
+    position: absolute; 
+    top: -30px; 
+    left: 50%;
+    transform: translateX(-50%); 
+    font-size: 16px; 
+}
+
+.slider-area {
+    position: relative;
+    width: 90%;
+}
+
+/* 保存ボタン */
+button{
+    background-color: #2563eb;
+    color: white;
+
+    height: 50px;
+    width: 220px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: none;
+    transition: 0.2s;
+}
+button:hover {
+    background: #cbd5e1;
+    color: #333;
+}
+
+/*最終表示*/
+#complete-screen {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    font-size: 30px;
+    font-weight: bold;
+}

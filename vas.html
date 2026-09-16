@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="vas.css">
+        <meta charset="utf-8">
+        <title>デジタルVAS</title>
+    </head>
+    <body>
+        <div class="app-container">
+            <h1>食事動作評価システム</h1>
+            <form action="" method="post">
+                <div class="input-group">
+                    <label>患者ID</label>
+                    <input type="text" name="patient_id" placeholder="例：P001">
+                </div>
+                <div class="input-group">
+                    <label>評価者ID</label>
+                    <input type="text" name="evaluator_id" placeholder="例：N001">
+                </div>
+
+                <div class="evaluation-card">
+                    <p class="vas-question">
+                        施設入所時の状態と比較して、現在の食事動作の状態を評価してください。
+                    </p>
+                    <ul>
+                        <li>0%：入所時より大幅に悪い状態</li>
+                        <li>50%：入所時と同程度</li>
+                        <li>100%：非常に良好な状態</li>
+                    </ul>
+                    <div class="slider-area">
+
+                        <input type="range" class="vas-slider" name="vas"
+                            min="0" max="100" step="1" value="50">
+
+                        <p id="msg">50</p>
+
+                        <div class="vas-labels">
+                            <span>0%</span>
+                            <span>50%</span>
+                            <span>100%</span>
+                        </div>
+
+                        <div class="vas-descriptions">
+                            <span>悪い</span>
+                            <span>入所時と同程度</span>
+                            <span>良好</span>
+                        </div>
+
+                    </div>
+                </div>
+                <button type="submit" id="save-button">評価を保存</button>
+            </form>
+
+            <div id="complete-screen">
+                <p>保存しました！</p>
+            </div>
+        </div>
+        
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="vas.js"></script>
+    </body>
+</html>
