@@ -91,7 +91,7 @@ input[type="text"]{
 
 .slider-area {
     position: relative;
-    width: 90%;
+    width: 100%;
 }
 
 /* 保存ボタン */
