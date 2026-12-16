@@ -5,6 +5,42 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>デジタルVAS</title>
+        <style>
+            /* 着目点（追加部分） */
+            .focus-card { margin-top: 16px; }
+            .focus-title { font-weight: bold; margin: 0 0 4px; }
+            .focus-note { font-size: 0.85em; color: #666; margin: 0 0 10px; }
+            .focus-list {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+                gap: 8px;
+            }
+            .focus-item {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                padding: 10px 12px;
+                border: 1px solid #ccc;
+                border-radius: 8px;
+                background: #fff;
+                cursor: pointer;
+                user-select: none;
+            }
+            .focus-item input { width: 20px; height: 20px; margin: 0; flex-shrink: 0; }
+            .focus-item.checked { border-color: #2a7ae2; background: #eaf2fd; }
+            #focus-other-text {
+                width: 100%;
+                box-sizing: border-box;
+                margin-top: 10px;
+                padding: 10px;
+                font-size: 1em;
+                border: 1px solid #ccc;
+                border-radius: 8px;
+            }
+            .focus-error { color: #c62828; font-size: 0.9em; margin: 8px 0 0; display: none; }
+            .focus-card.has-error .focus-error { display: block; }
+            .focus-card.has-error .focus-list { outline: 2px solid #e57373; outline-offset: 4px; border-radius: 8px; }
+        </style>
     </head>
     <body>
         <div class="app-container">
@@ -49,6 +85,27 @@
 
                     </div>
                 </div>
+
+                <!-- 追加：判断の根拠にした着目点 -->
+                <div class="evaluation-card focus-card" id="focus-card">
+                    <p class="focus-title">上の評価で、特に着目した点を選んでください（複数選択可）</p>
+                    <p class="focus-note">1つ以上選んでください</p>
+                    <div class="focus-list">
+                        <label class="focus-item"><input type="checkbox" name="focus" value="肩">肩</label>
+                        <label class="focus-item"><input type="checkbox" name="focus" value="肘">肘</label>
+                        <label class="focus-item"><input type="checkbox" name="focus" value="手首・手指">手首・手指</label>
+                        <label class="focus-item"><input type="checkbox" name="focus" value="体幹・姿勢">体幹・姿勢</label>
+                        <label class="focus-item"><input type="checkbox" name="focus" value="首・頭の動き">首・頭の動き</label>
+                        <label class="focus-item"><input type="checkbox" name="focus" value="口の動き">口の動き</label>
+                        <label class="focus-item"><input type="checkbox" name="focus" value="食具の使い方">食具の使い方</label>
+                        <label class="focus-item"><input type="checkbox" name="focus" value="食べるペース">食べるペース</label>
+                        <label class="focus-item"><input type="checkbox" name="focus" value="その他">その他</label>
+                    </div>
+                    <input type="text" id="focus-other-text" name="focus_other"
+                        placeholder="「その他」の内容を記入してください" autocomplete="off" style="display:none">
+                    <p class="focus-error">⚠ 着目した点を1つ以上選んでください</p>
+                </div>
+
                 <button type="submit" id="save-button">評価を保存</button>
             </form>
 
@@ -56,7 +113,7 @@
                 <p>保存しました！</p>
             </div>
         </div>
-        
+
         <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
         <script src="vas.js"></script>
     </body>
