@@ -6,74 +6,111 @@ const supabaseClient = supabase.createClient(
     supabaseKey
 );
 
-let vasslider = document.querySelector('.vas-slider');
+const form = document.querySelector('form');
+const vasslider = document.querySelector('.vas-slider');
+const msg = document.getElementById('msg');
+const saveButton = document.getElementById('save-button');
 
-vasslider.addEventListener("input", input);
+const focusCard = document.getElementById('focus-card');
+const focusBoxes = document.querySelectorAll('input[name="focus"]');
+const focusOtherText = document.getElementById('focus-other-text');
 
-let msg = document.getElementById('msg');
+/* ---------- スライダー ---------- */
+vasslider.addEventListener('input', input);
 
-function input(event){
-
-    msg.innerText = event.target.value;
-
-    let percent = event.target.value;
-
-    msg.style.left = percent + "%";
+function input(event) {
+    const percent = event.target.value;
+    msg.innerText = percent;
+    msg.style.left = percent + '%';
 }
 
-let saveButton = document.querySelector('button');
-saveButton.addEventListener("click", save);
-async function save(event){
-    event.preventDefault();
-    let patientId = document.querySelector('[name = "patient_id"]').value.trim();
-    let evaluatorId = document.querySelector('[name = "evaluator_id"]').value.trim();
-    let vas = vasslider.value;
+/* ---------- 着目点（複数選択） ---------- */
+focusBoxes.forEach(function (box) {
+    box.addEventListener('change', updateFocus);
+});
 
-    if(patientId === "" || evaluatorId === ""){
-        alert("患者IDと評価者IDを入力してください。");
+function updateFocus(event) {
+    // 選ばれている項目の見た目を変える
+    focusBoxes.forEach(function (box) {
+        box.closest('.focus-item').classList.toggle('checked', box.checked);
+    });
+
+    // 「その他」を選んだら記述欄を出す
+    const otherBox = document.querySelector('input[name="focus"][value="その他"]');
+    if (otherBox.checked) {
+        focusOtherText.style.display = 'block';
+        if (event && event.target === otherBox) focusOtherText.focus();
+    } else {
+        focusOtherText.style.display = 'none';
+    }
+
+    // 1つでも選んだらエラー表示を消す
+    if (getFocusPoints().length > 0) focusCard.classList.remove('has-error');
+}
+
+function getFocusPoints() {
+    return Array.from(focusBoxes)
+        .filter(function (box) { return box.checked; })
+        .map(function (box) { return box.value; });
+}
+
+/* ---------- 保存 ---------- */
+saveButton.addEventListener('click', save);
+
+async function save(event) {
+    event.preventDefault();
+    const patientId = document.querySelector('[name="patient_id"]').value.trim();
+    const evaluatorId = document.querySelector('[name="evaluator_id"]').value.trim();
+    const vas = vasslider.value;
+    const focusPoints = getFocusPoints();
+    const focusOther = focusPoints.includes('その他') ? focusOtherText.value.trim() : '';
+
+    if (patientId === '' || evaluatorId === '') {
+        alert('利用者IDと評価者IDを入力してください。');
+        return;
+    }
+
+    if (focusPoints.length === 0) {
+        focusCard.classList.add('has-error');
+        focusCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
         return;
     }
 
     saveButton.disabled = true;
-    saveButton.textContent = "保存中...";
+    saveButton.textContent = '保存中...';
 
-    console.log(patientId);
-    console.log(evaluatorId);
-    console.log(vas);
-
-    const { data, error } = await supabaseClient
-    .from('evaluations')
-    .insert({
-        patient_id: patientId,
-        evaluator_id: evaluatorId,
-        vas: Number(vas)
-    });
+    const { error } = await supabaseClient
+        .from('evaluations')
+        .insert({
+            patient_id: patientId,
+            evaluator_id: evaluatorId,
+            vas: Number(vas),
+            focus_points: focusPoints,          // 例：["肩", "体幹・姿勢"]
+            focus_other: focusOther || null,    // 「その他」の記述（なければ空）
+        });
 
     if (error) {
         console.error(error);
+        alert('保存できませんでした。電波の状態を確認して、もう一度「評価を保存」を押してください。');
         saveButton.disabled = false;
-        saveButton.textContent = "評価を保存";
+        saveButton.textContent = '評価を保存';
         return;
     }
 
-    console.log("保存成功");
-
-    document.querySelector('form').style.display = 'none';
+    form.style.display = 'none';
     document.getElementById('complete-screen').style.display = 'flex';
 
-    setTimeout(function() {
-        document.querySelector('form').style.display = 'block';
+    setTimeout(function () {
+        form.style.display = 'block';
         document.getElementById('complete-screen').style.display = 'none';
 
         saveButton.disabled = false;
-        saveButton.textContent = "評価を保存";
+        saveButton.textContent = '評価を保存';
 
-        document.querySelector('form').reset();
-        msg.textContent = "50";
-        msg.style.left = "50%";
+        form.reset();
+        msg.textContent = '50';
+        msg.style.left = '50%';
+        focusCard.classList.remove('has-error');
+        updateFocus();
     }, 2000);
 }
-
-
-
-
